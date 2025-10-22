@@ -18,3 +18,8 @@ nav{
 body{
     background-color: #C5EAD4;
 }
+
+#carteJeu{
+    display:inline-block;
+    color:rgb(248, 248, 248);
+}

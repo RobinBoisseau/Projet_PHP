@@ -15,13 +15,8 @@ if (isset($_SESSION['login']) && isset($_SESSION['pwd'])) {
             <div> <button type="button" onclick="window.location.href="login.php";">Connexion</button> </div>
             <div><h1>GameForUs</h1></div>
             <div><button type="button" onclick="window.location.href="panier.php";">Panier</button></div>
-
         </div>
-            
-            
-    
     </header>
-
     <body>
         <main>
         <h2>Bibliothèque de jeux</h2>';
@@ -40,21 +35,19 @@ if (isset($_SESSION['login']) && isset($_SESSION['pwd'])) {
     }
     while($tuple=$resultats->fetch()){
         $nom=$tuple->nom;
-        print "$nom";
+        $image=$tuple->image;
+        $prix=$tuple->prix;
+        $id=$tuple->id;
+        print "<div class='carteJeu'>";
+        print "<h2>$nom</h2>";
+        print  "<IMG SRC='$image' width='200' height='200'></IMG>";
+        print "<h3>$prix €</h3>";
+        print "<button onclick='location.href=\"Details.php?id=$id\";' type='button'>Voir les détails du jeu</button>";
+        print "</div>";
     }
     
-echo'
-</main>   
-        
-        
-
+echo'</main>   
     </body>
-
-
-
-
-
-
     </html>';
 }
 else{
@@ -62,5 +55,4 @@ else{
     echo '<br>';
     echo '<a href ="./connexion.php">Connexion</a>';
 }
-
 ?>
