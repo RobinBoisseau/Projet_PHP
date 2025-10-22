@@ -62,12 +62,24 @@ if ($resultats) {
     while ($tuple = $resultats->fetch()) {
         $nom = $tuple->nom;
         $image = $tuple->image;
+        $description = $tuple->description;
+        $plateforme = $tuple->plateforme;
+        $genre = $tuple->genre;
+        $tauxRagequit = $tuple->tauxRagequit;
+        $qteStock = $tuple->qteStock;
+        $type=$tuple->type;
         $prix = $tuple->prix;
         $id = $tuple->id;
         $estDansPanier = $tuple->estDansPanier;
         echo "<h2>$nom</h2>";
         echo "<IMG SRC='$image' width='200' height='200'></IMG>";
+        echo "<h4>$description</h4>";
+        echo "<h3>Genre : $genre</h3>";
+        echo "<h3>Taux de ragequit : $tauxRagequit %</h3>";
+
         echo "<h3>$prix €</h3>";
+        echo "<h3>Type : $type</h3>";
+        echo "<h3>Plateforme : $plateforme</h3>";
         
         echo '<form method="POST" action="">';
         echo '<input type="hidden" name="idJeu" value="'.$id.'">';
