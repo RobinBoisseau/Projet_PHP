@@ -19,7 +19,8 @@ if (isset($_SESSION['login']) && isset($_SESSION['pwd'])) {
     </header>
     <body>
         <main>
-        <h2>Bibliothèque de jeux</h2>';
+        <h2>Bibliothèque de jeux</h2>
+        <div id="carteJeuContainer">';
     $bd = "jcampistr001_bd";
     $host = "lakartxela.iutbayonne.univ-pau.fr";
     $user =  "jcampistr001_bd";
@@ -38,7 +39,7 @@ if (isset($_SESSION['login']) && isset($_SESSION['pwd'])) {
         $image=$tuple->image;
         $prix=$tuple->prix;
         $id=$tuple->id;
-        print "<div class='carteJeu'>";
+        print "<div id='carteJeu'>";
         print "<h2>$nom</h2>";
         print  "<IMG SRC='$image' width='200' height='200'></IMG>";
         print "<h3>$prix €</h3>";
@@ -46,7 +47,9 @@ if (isset($_SESSION['login']) && isset($_SESSION['pwd'])) {
         print "</div>";
     }
     
-echo'</main>   
+echo'
+    </div>
+    </main>   
     </body>
     </html>';
 }

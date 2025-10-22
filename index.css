@@ -21,5 +21,17 @@ body{
 
 #carteJeu{
     display:inline-block;
-    color:rgb(248, 248, 248);
+    width: 300px;
+    height: 400px;
+    border-radius: 15px;
+    background-color: #F8F8F8;
+    vertical-align: middle;
+    text-align: center;
+    border: 3px #000000;
+    padding-left: 25px;
+    padding-right: 25px;
+}
+
+#carteJeuContainer{
+    
 }
