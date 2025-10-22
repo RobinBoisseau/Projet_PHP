@@ -17,12 +17,8 @@
 
 <body>
     <form action="login.php" method="post">
-        Votre login : <input type="text" name="login">
-        <br>
-        <br>
-        Votre mot de passe : <input type="password" name="pwd">
-        <br>
-        <br>
+        Votre login : <input type="text" name="login"><br><br>
+        Votre mot de passe : <input type="password" name="pwd"><br><br>
         <input type="submit" value="Connexion">
     </form>
 </body>

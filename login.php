@@ -11,7 +11,7 @@ session_start ();
 $_SESSION['login'] = $_POST['login'];
 $_SESSION['pwd'] = $_POST['pwd'];
 // on redirige notre visiteur vers une page de notre section membre
-header ('location:accueilConnecte.php');
+header ('location:accueil.php');
 }
 else {
 echo '<body onLoad="alert(\'Membre non reconnu...\')">';
