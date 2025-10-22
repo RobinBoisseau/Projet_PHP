@@ -22,6 +22,7 @@ echo '<!DOCTYPE html>
     echo '
         <div><h1>GameForUs</h1></div>
         <div><button type="button" onclick="window.location.href=\'panier.php\';">Panier</button></div>
+        <div><button type="button" onclick="window.location.href=\'accueil.php\';">Accueil</button></div>
     </div>
 </header>
 <body>
