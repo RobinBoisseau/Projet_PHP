@@ -12,18 +12,38 @@ if (isset($_SESSION['login']) && isset($_SESSION['pwd'])) {
     </head>
     <header>
         <div id = "conteneur">
-            <div> <button type="button" onclick="window.location.href="logout.php";">Deconnexion</button> </div>
+            <div><button type="button" onclick="window.location.href=\'logout.php\';">Deconnexion</button></div>
             <div><h1>GameForUs</h1></div>
-            <div><button type="button" onclick="window.location.href="panier.php";">Panier</button></div>
+            <div><button type="button" onclick="window.location.href=\'panier.php\';">Panier</button></div>
 
         </div>
-            
-            
-    
     </header>
 
     <body>
-        <h2>Bibliothèque de jeux</h2>
+        <main>
+        <h2>Bibliothèque de jeux</h2>';
+    $bd = "jcampistr001_bd";
+    $host = "lakartxela.iutbayonne.univ-pau.fr";
+    $user =  "jcampistr001_bd";
+    $pass =  "jcampistr001_bd";
+
+    try {
+    $connexion = new PDO('mysql:host='.$host.';dbname = '.$bd, $user, $pass);
+ 
+    $resultats = $connexion->query("SELECT * FROM jcampistr001_bd.R3_01_php_JEUX");
+    $resultats->setFetchMode(PDO::FETCH_OBJ);
+    } catch (PDOException $e) { // Il faut spécifier l'exception PDOException
+        die("Erreur de connexion à la base de données : " . $e->getMessage());
+    }
+    while($tuple=$resultats->fetch()){
+        $nom=$tuple->nom;
+        print "$nom";
+    }
+    
+echo'
+</main>   
+        
+        
 
     </body>
 

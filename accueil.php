@@ -12,9 +12,12 @@ if (isset($_SESSION['login']) && isset($_SESSION['pwd'])) {
     </head>
     <header>
         <div id = "conteneur">
-            <div> <button type="button" onclick="window.location.href="login.php";">Connexion</button> </div>
+            <!-- CORRECTION ICI : utilisation de guillemets simples pour les URLs -->
+            <div><button type="button" onclick="window.location.href=\'login.php\';">Connexion</button></div>
             <div><h1>GameForUs</h1></div>
-            <div><button type="button" onclick="window.location.href="panier.php";">Panier</button></div>
+            <!-- CORRECTION ICI : utilisation de guillemets simples pour les URLs -->
+            <div><button type="button" onclick="window.location.href=\'panier.php\';">Panier</button></div>
+
         </div>
     </header>
     <body>
@@ -31,8 +34,8 @@ if (isset($_SESSION['login']) && isset($_SESSION['pwd'])) {
  
     $resultats = $connexion->query("SELECT * FROM jcampistr001_bd.R3_01_php_JEUX");
     $resultats->setFetchMode(PDO::FETCH_OBJ);
-    } catch (e) {
-        die(e);
+    } catch (PDOException $e) { // Il faut spécifier l'exception PDOException
+        die("Erreur de connexion à la base de données : " . $e->getMessage());
     }
     while($tuple=$resultats->fetch()){
         $nom=$tuple->nom;
