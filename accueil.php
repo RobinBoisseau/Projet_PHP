@@ -47,7 +47,11 @@ while($tuple=$resultats->fetch()){
     echo "<h2>$nom</h2>";
     echo "<IMG SRC='$image' width='200' height='200'></IMG>";
     echo "<h3>$prix €</h3>";
-    echo "<button onclick='location.href=\"Details.php?id=$id\";' type='button'>Voir les détails du jeu</button>";
+    if (isset($_SESSION['login']) && isset($_SESSION['pwd'])) {
+        echo "<button onclick='location.href=\"Suppression.php?id=$id\";' type='button'>Supprimer le jeu</button>";
+    } else {
+        echo "<button onclick='location.href=\"Details.php?id=$id\";' type='button'>Voir les détails du jeu</button>";
+    }
     echo "</div>";
 }
 
