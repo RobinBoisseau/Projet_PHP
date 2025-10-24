@@ -1,6 +1,5 @@
 <?php
 session_start(); // Démarre la session au début de la page
-
 echo '<!DOCTYPE html>
 <html lang="fr">
 <head>
@@ -37,6 +36,7 @@ $pass =  "jcampistr001_bd";
 
 try {
     $connexion = new PDO('mysql:host='.$host.';dbname='.$bd, $user, $pass);
+    $connexion->exec("SET NAMES 'utf8mb4' COLLATE 'utf8mb4_unicode_ci'");    //On gère les problèmes d'encodageS
     $idJeu = isset($_GET['id']) ? intval($_GET['id']) : 0;
 
     if (isset($_POST['action']) && isset($_POST['idJeu'])) {

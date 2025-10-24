@@ -11,7 +11,9 @@ $totalPrice = 0; // Initialisation du prix total
 try {
     $connexion = new PDO('mysql:host='.$host.';dbname='.$bd.';charset=utf8mb4', $user, $pass);
     $connexion->setAttribute(PDO::ATTR_ERRMODE, PDO::ERRMODE_EXCEPTION); 
-    // Si la ligne ci-dessus ne suffit pas, vous pouvez aussi utiliser: $connexion->exec("SET NAMES 'utf8mb4'");
+    
+    
+
 
     // --- TRAITEMENT DU FORMULAIRE DE PAIEMENT ---
     $payment_error = '';
