@@ -11,9 +11,6 @@ $totalPrice = 0; // Initialisation du prix total
 try {
     $connexion = new PDO('mysql:host='.$host.';dbname='.$bd.';charset=utf8mb4', $user, $pass);
     $connexion->setAttribute(PDO::ATTR_ERRMODE, PDO::ERRMODE_EXCEPTION); 
-    
-    
-
 
     // --- TRAITEMENT DU FORMULAIRE DE PAIEMENT ---
     $payment_error = '';
@@ -42,6 +39,10 @@ try {
             // 1. Récupérer les jeux du panier pour marquer comme "achetés" ou vider le panier
             $stmt_get_cart = $connexion->query("SELECT id FROM R3_01_php_JEUX WHERE estDansPanier = 1");
             while ($game = $stmt_get_cart->fetch(PDO::FETCH_OBJ)) {
+                // Décrémenter la quantité d'un jeu.
+                $stmt_update_game2 = $connexion->prepare("UPDATE R3_01_php_JEUX SET qteStock = (qteStock-1) WHERE id = :id");
+                $stmt_update_game2->bindParam(':id', $game->id, PDO::PARAM_INT);
+                $stmt_update_game2->execute();
                 // Marquer le jeu comme n'étant plus dans le panier (ou mettre à jour un statut "acheté")
                 $stmt_update_game = $connexion->prepare("UPDATE R3_01_php_JEUX SET estDansPanier = 0 WHERE id = :id");
                 $stmt_update_game->bindParam(':id', $game->id, PDO::PARAM_INT);

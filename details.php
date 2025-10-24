@@ -78,13 +78,16 @@ if ($resultats) {
         echo "<h3>Taux de ragequit : $tauxRagequit %</h3>";
 
         echo "<h3>$prix €</h3>";
+        echo "<h3>Quantité en stock : $qteStock</h3>";
         echo "<h3>Type : $type</h3>";
         echo "<h3>Plateforme : $plateforme</h3>";
         
         echo '<form method="POST" action="">';
         echo '<input type="hidden" name="idJeu" value="'.$id.'">';
-        if ($estDansPanier == 0) {
+        if ($estDansPanier == 0 && $qteStock > 0) {
             echo "<button type='submit' name='action' value='add'>Ajouter au panier</button>";
+        } else if ($estDansPanier == 0 && $qteStock <= 0){
+            echo "<h3>Désolé, nous n'avons plus de stock !</h3>";
         } else {
             echo "<button type='submit' name='action' value='remove'>Retirer du panier</button>";
         }
