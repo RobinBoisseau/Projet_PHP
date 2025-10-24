@@ -1,5 +1,5 @@
 <?php
-session_start(); // Démarre la session
+session_start();
 if (isset($_SESSION['login']) && isset($_SESSION['pwd'])) {
 
     $bd = "jcampistr001_bd";

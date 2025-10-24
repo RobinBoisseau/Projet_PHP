@@ -1,27 +1,25 @@
 <?php
-session_start(); // Assurez-vous que la session est démarrée pour utiliser $_SESSION
+session_start();
 
 $bd = "jcampistr001_bd";
 $host = "lakartxela.iutbayonne.univ-pau.fr";
 $user =  "jcampistr001_bd";
 $pass =  "jcampistr001_bd";
 
-$totalPrice = 0; // Initialisation du prix total
+$totalPrice = 0;
 
 try {
     $connexion = new PDO('mysql:host='.$host.';dbname='.$bd.';charset=utf8mb4', $user, $pass);
     $connexion->setAttribute(PDO::ATTR_ERRMODE, PDO::ERRMODE_EXCEPTION); 
 
-    // --- TRAITEMENT DU FORMULAIRE DE PAIEMENT ---
     $payment_error = '';
     if (isset($_POST['submit_payment'])) {
-        $card_number = str_replace(' ', '', $_POST['card_number']); // Supprime les espaces
+        $card_number = str_replace(' ', '', $_POST['card_number']);
         $expiry_date = $_POST['expiry_date'];
         $cvv = $_POST['cvv'];
         $card_holder = $_POST['card_holder'];
 
-        // Contrainte : Les 2 derniers chiffres de la CB doivent correspondre aux 2 premiers
-        if (strlen($card_number) >= 4) { // Assurez-vous qu'il y a au moins 4 chiffres
+        if (strlen($card_number) >= 4) {
             $first_two = substr($card_number, 0, 2);
             $last_two = substr($card_number, -2);
 
@@ -33,23 +31,15 @@ try {
         }
 
         if (empty($payment_error)) {
-            // Ici, vous traiteriez le paiement réel (par exemple, avec une API de paiement).
-            // Pour cet exemple, nous allons simplement simuler le succès.
-
-            // 1. Récupérer les jeux du panier pour marquer comme "achetés" ou vider le panier
             $stmt_get_cart = $connexion->query("SELECT id FROM R3_01_php_JEUX WHERE estDansPanier = 1");
             while ($game = $stmt_get_cart->fetch(PDO::FETCH_OBJ)) {
-                // Décrémenter la quantité d'un jeu.
                 $stmt_update_game2 = $connexion->prepare("UPDATE R3_01_php_JEUX SET qteStock = (qteStock-1) WHERE id = :id");
                 $stmt_update_game2->bindParam(':id', $game->id, PDO::PARAM_INT);
                 $stmt_update_game2->execute();
-                // Marquer le jeu comme n'étant plus dans le panier (ou mettre à jour un statut "acheté")
                 $stmt_update_game = $connexion->prepare("UPDATE R3_01_php_JEUX SET estDansPanier = 0 WHERE id = :id");
                 $stmt_update_game->bindParam(':id', $game->id, PDO::PARAM_INT);
                 $stmt_update_game->execute();
             }
-
-            // Rediriger vers une page de confirmation
             header("Location: confirmation_paiement.php");
             exit();
         }
@@ -58,8 +48,6 @@ try {
 } catch (PDOException $e) {
     die("Erreur de connexion ou de requête lors du traitement de l'action : " . $e->getMessage());
 }
-
-// --- LE RESTE DU CODE POUR L'AFFICHAGE COMMENCE ICI ---
 echo '<!DOCTYPE html>
 <html lang="fr">
 <head>
@@ -226,7 +214,6 @@ echo '<!DOCTYPE html>
     <h2>Finaliser votre commande</h2>';
 
 try {
-    // --- SÉLECTIONNER TOUS LES JEUX DANS LE PANIER POUR L'AFFICHAGE ---
     $resultats = $connexion->query("SELECT id, nom, image, prix FROM R3_01_php_JEUX WHERE estDansPanier = 1");
     $resultats->setFetchMode(PDO::FETCH_OBJ);
 
@@ -235,8 +222,8 @@ try {
         while ($tuple = $resultats->fetch()) {
             $nom = $tuple->nom;
             $image = $tuple->image;
-            $prix = floatval($tuple->prix); // Convertir le prix en nombre flottant
-            $totalPrice += $prix; // Ajouter au prix total
+            $prix = floatval($tuple->prix);
+            $totalPrice += $prix;
 
             echo "<div class='cart-item'>";
             echo "<IMG SRC='$image' alt='$nom' width='100' height='100'></IMG>";
@@ -255,8 +242,7 @@ try {
     echo "<p class='error-message'>Erreur lors de la récupération des articles du panier : " . $e->getMessage() . "</p>";
 }
 
-// --- FORMULAIRE DE PAIEMENT ---
-if ($totalPrice > 0 && $resultats->rowCount() > 0) { // N'affiche le formulaire que si le panier n'est pas vide
+if ($totalPrice > 0 && $resultats->rowCount() > 0) {
     echo '
     <div class="payment-form">
         <h3>Détails du paiement</h3>';

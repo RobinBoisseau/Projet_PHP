@@ -1,5 +1,5 @@
 <?php
-session_start(); // Assurez-vous que la session est démarrée pour utiliser $_SESSION
+session_start();
 
 $bd = "jcampistr001_bd";
 $host = "lakartxela.iutbayonne.univ-pau.fr";
@@ -10,10 +10,9 @@ try {
     $connexion = new PDO('mysql:host='.$host.';dbname='.$bd, $user, $pass);
     $connexion->setAttribute(PDO::ATTR_ERRMODE, PDO::ERRMODE_EXCEPTION); 
     
-    // --- GESTION DES ACTIONS D'AJOUT/SUPPRESSION EN DÉBUT DE FICHIER ---
     if (isset($_POST['action']) && isset($_POST['idJeu'])) {
         $action = $_POST['action'];
-        $idJeuAction = intval($_POST['idJeu']); // S'assurer que c'est un entier
+        $idJeuAction = intval($_POST['idJeu']);
         
         if ($action == 'add') {
             $stmt = $connexion->prepare("UPDATE R3_01_php_JEUX SET estDansPanier = 1 WHERE id = :idJeu");
@@ -24,18 +23,14 @@ try {
             $stmt->bindParam(':idJeu', $idJeuAction, PDO::PARAM_INT);
             $stmt->execute();
         }
-        
-        // Redirection après l'action pour éviter la soumission multiple du formulaire
-        // CETTE LIGNE DOIT ÊTRE APPELÉE AVANT TOUT ÉCHO OU HTML
         header("Location: panier.php"); 
-        exit(); // Toujours appeler exit() après une redirection
+        exit();
     }
 
 } catch (PDOException $e) {
     die("Erreur de connexion ou de requête lors du traitement de l'action : " . $e->getMessage());
 }
 
-// --- LE RESTE DU CODE POUR L'AFFICHAGE COMMENCE ICI ---
 echo '<!DOCTYPE html>
 <html lang="fr">
 <head>
@@ -46,18 +41,20 @@ echo '<!DOCTYPE html>
 </head>
 <header>
     <div id="conteneur">';
-    
-    // Vérifie si l\'utilisateur est connecté
+
     if (isset($_SESSION['login']) && isset($_SESSION['pwd'])) {
         echo '<div><button type="button" onclick="window.location.href=\'logout.php\';">Déconnexion</button></div>';
+        echo '<div><h1>GameForUs</h1></div>';
+        echo '<div><button type="button" onclick="window.location.href=\'ajouter_jeu.php\';">Ajouter un jeu</button></div>';
+        echo '<div><button type="button" onclick="window.location.href=\'accueil.php\';">Retour à l\'accueil</button></div>';
     } else {
         echo '<div><button type="button" onclick="window.location.href=\'connexion.php\';">Connexion</button></div>';
+        echo '<div><h1>GameForUs</h1></div>';
+        echo '<div><button type="button" onclick="window.location.href=\'paiement.php\';">Paiement</button></div>';
+        echo '<div><button type="button" onclick="window.location.href=\'accueil.php\';">Continuer mes achats</button></div>';
     }
 
-    echo '
-        <div><h1>GameForUs</h1></div>
-        <div><button type="button" onclick="window.location.href=\'paiement.php\';">Paiement</button></div>
-        <div><button type="button" onclick="window.location.href=\'accueil.php\';">Continuer mes achats</button></div>
+    echo '        
     </div>
 </header>
 <body>
@@ -65,21 +62,18 @@ echo '<!DOCTYPE html>
     <h2> Mon panier </h2>';
 
 try {
-    // --- SÉLECTIONNER TOUS LES JEUX DANS LE PANIER POUR L'AFFICHAGE ---
     $resultats = $connexion->query("SELECT * FROM R3_01_php_JEUX WHERE estDansPanier = 1");
     $resultats->setFetchMode(PDO::FETCH_OBJ);
 
-    // On vérifie pour chaque jeu s\'il est dans le panier
-    if ($resultats->rowCount() > 0) { // Vérifier s\'il y a des résultats
+    if ($resultats->rowCount() > 0) {
         while ($tuple = $resultats->fetch()) {
-            $id = $tuple->id; // Ajout de l\'ID pour le bouton de suppression
+            $id = $tuple->id;
             $nom = $tuple->nom;
             $image = $tuple->image;
             
-            echo "<div class='item-panier'>"; // Conteneur pour chaque jeu
+            echo "<div class='item-panier'>";
             echo "<h2>$nom</h2>";
             echo "<IMG SRC='$image' alt='$nom' width='200' height='200'></IMG>";
-            // Bouton pour retirer le jeu du panier
             echo "<form method='post' action='panier.php'>";
             echo "<input type='hidden' name='idJeu' value='$id'>";
             echo "<input type='hidden' name='action' value='remove'>";
@@ -91,7 +85,6 @@ try {
         echo "<p>Votre panier est vide.</p>";
     }
 } catch (PDOException $e) {
-    // Cette erreur concerne la sélection des jeux pour l'affichage
     echo "<p>Erreur lors de la récupération des articles du panier : " . $e->getMessage() . "</p>";
 }
 

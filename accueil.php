@@ -12,12 +12,15 @@ echo '<!DOCTYPE html>
     <div id="conteneur">';
     if (isset($_SESSION['login']) && isset($_SESSION['pwd'])) {
         echo '<div><button type="button" onclick="window.location.href=\'logout.php\';">Déconnexion</button></div>';
+        echo '<div><h1>GameForUs</h1></div>';
+        echo '<div><button type="button" onclick="window.location.href=\'ajouter_jeu.php\';">Ajouter un jeu</button></div>';
+        echo '<div><button type="button" onclick="window.location.href=\'accueil.php\';">Retour à l\'accueil</button></div>';
     } else {
         echo '<div><button type="button" onclick="window.location.href=\'connexion.php\';">Connexion</button></div>';
+        echo '<div><h1>GameForUs</h1></div>';
+        echo '<div><button type="button" onclick="window.location.href=\'panier.php\';">Panier</button></div>';
     }
     echo '
-        <div><h1>GameForUs</h1></div>
-        <div><button type="button" onclick="window.location.href=\'panier.php\';">Panier</button></div>
     </div>
 </header>
 <body>

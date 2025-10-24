@@ -1,8 +1,4 @@
 <?php
-// On définit un login et un mot de passe de base 
-// $login_valide = "moi";
-// $pwd_valide = "moi";
-
 $bd = "jcampistr001_bd";
 $host = "lakartxela.iutbayonne.univ-pau.fr";
 $user =  "jcampistr001_bd";
